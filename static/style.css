@@ -1,0 +1,140 @@
+/* DineIn — Professional Food Network parody of LinkedIn */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; background: #f3f2ef; color: #000000E6; }
+a { color: #0a66c2; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 800px; margin: 0 auto; padding: 20px; }
+
+/* Nav */
+.navbar {
+  background: #0a66c2;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.navbar .brand {
+  font-weight: 700;
+  font-size: 1.4em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navbar .brand i { font-size: 1.5em; }
+.navbar .user-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.navbar .badge {
+  background: #ffe600;
+  color: #0a66c2;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+/* Username form */
+.username-bar {
+  background: white;
+  padding: 12px 20px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.username-bar form { display: flex; gap: 8px; align-items: center; }
+.username-bar input[type="text"] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.username-bar button {
+  background: #0a66c2;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.username-bar button:hover { background: #004182; }
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.card h3 { margin-bottom: 8px; }
+.rating { color: #f5c518; }
+.review-meta { color: #666; font-size: 0.85em; }
+.like-btn {
+  background: none;
+  border: 1px solid #0a66c2;
+  color: #0a66c2;
+  padding: 4px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 0.85em;
+  margin-top: 8px;
+}
+.like-btn:hover { background: #e2f0fd; }
+
+/* Leaderboard / Trending sidebar */
+.sidebar-section {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.sidebar-section h4 { margin-bottom: 8px; color: #0a66c2; }
+.leaderboard-item { padding: 4px 0; display: flex; justify-content: space-between; }
+
+/* Profile */
+.profile-header {
+  text-align: center;
+  padding: 20px;
+}
+.profile-header h2 { margin-bottom: 4px; }
+.badge-row { display: flex; gap: 8px; justify-content: center; margin: 12px 0; flex-wrap: wrap; }
+.badge-item {
+  background: #ffe600;
+  color: #333;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85em;
+}
+.stats { display: flex; gap: 20px; justify-content: center; font-size: 0.9em; color: #555; }
+
+/* Post form */
+.post-form select, .post-form input, .post-form textarea {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+.post-form button {
+  background: #0a66c2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+.post-form button:hover { background: #004182; }
+
+.flash { padding: 10px; background: #d4edda; border-radius: 4px; margin-bottom: 12px; color: #155724; }
+.flash.error { background: #f8d7da; color: #721c24; }
