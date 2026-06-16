@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DineIn — Your Professional Food Network</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <span>&#127860;</span> DineIn
+        </div>
+        <div class="user-area">
+            {% if username %}
+                <a href="{{ url_for('profile', username=username) }}" style="color:white;">{{ username }}</a>
+                {% if badges %}
+                    <span class="badge">{{ badges[0] }}</span>
+                {% endif %}
+            {% else %}
+                <span>Guest</span>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="username-bar">
+        <form action="{{ url_for('set_username') }}" method="POST">
+            <input type="text" name="username" placeholder="Your name (e.g. food_critic)" required>
+            <button type="submit">Set Profile</button>
+        </form>
+        <span style="font-size:0.85em;color:#555;">Parody of LinkedIn for campus dining hot takes</span>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <!-- Main feed -->
+            <div style="flex: 2; min-width: 300px;">
+                <div class="card">
+                    <h3>Share Your Take</h3>
+                    <form class="post-form" method="POST" action="{{ url_for('index') }}">
+                        <select name="meal_id" required>
+                            <option value="">Select a meal...</option>
+                            {% for meal in meals %}
+                                <option value="{{ meal.id }}">{{ meal.name }} ({{ meal.hall }})</option>
+                            {% endfor %}
+                        </select>
+                        <div>
+                            <label>Rating (1-5):</label>
+                            <input type="number" name="rating" min="1" max="5" required>
+                        </div>
+                        <textarea name="comment" placeholder="Your review (brutal honesty encouraged)" rows="3"></textarea>
+                        <button type="submit">Post Review</button>
+                    </form>
+                </div>
+
+                <h2 style="margin: 16px 0 8px;">Your Feed</h2>
+                {% if reviews %}
+                    {% for review in reviews %}
+                        <div class="card">
+                            <div style="display:flex; justify-content: space-between;">
+                                <div>
+                                    <strong><a href="{{ url_for('profile', username=review.username) }}">{{ review.username }}</a></strong>
+                                    <span class="review-meta"> reviewed </span>
+                                    <a href="{{ url_for('meal_detail', meal_id=review.meal.id) }}"><strong>{{ review.meal.name }}</strong></a>
+                                    <span class="review-meta"> at {{ review.meal.hall }}</span>
+                                </div>
+                                <div class="rating">
+                                    {% for i in range(review.rating) %}&#9733;{% endfor %}{% for i in range(5-review.rating) %}&#9734;{% endfor %}
+                                </div>
+                            </div>
+                            <p style="margin: 8px 0;">{{ review.comment or '' }}</p>
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <form action="{{ url_for('like_review', review_id=review.id) }}" method="POST" style="display:inline;">
+                                    <button class="like-btn" type="submit">
+                                        &#128077; {{ review.likes|length }} Like
+                                    </button>
+                                </form>
+                                <span class="review-meta">{{ review.created_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="card">
+                        <p>No reviews yet. Be the first brave soul to review the Mystery Meat! &#129395;</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div style="flex: 1; min-width: 250px;">
+                <div class="sidebar-section">
+                    <h4>&#127942; Leaderboard</h4>
+                    {% for entry in leaderboard %}
+                        <div class="leaderboard-item">
+                            <span>{{ loop.index }}. <a href="{{ url_for('profile', username=entry.username) }}">{{ entry.username }}</a></span>
+                            <span><strong>{{ entry.count }}</strong> reviews</span>
+                        </div>
+                    {% else %}
+                        <p>No reviews yet.</p>
+                    {% endfor %}
+                </div>
+                <div class="sidebar-section">
+                    <h4>&#128293; Trending Dishes</h4>
+                    <ul style="list-style:none;">
+                        {% for meal in trending_meals %}
+                            <li><a href="{{ url_for('meal_detail', meal_id=meal.id) }}">{{ meal.name }}</a></li>
+                        {% else %}
+                            <li>No trending dishes yet.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h4>&#128752; Coming Soon</h4>
+                    <p style="font-size:0.9em;">AR mode — point your phone at the tray to see live ratings! (Requires permission to access your dining hall's soul.)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
