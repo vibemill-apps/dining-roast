@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ username }}'s Profile — DineIn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <a href="{{ url_for('index') }}" style="color:white;"><span>&#127860;</span> DineIn</a>
+        </div>
+        <div class="user-area">
+            <a href="{{ url_for('index') }}" style="color:white;">Home</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="flash">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="card profile-header">
+            <h2>{{ username }}</h2>
+            <div class="stats">
+                <span>{{ reviews|length }} reviews</span>
+                <span>{{ followers_count }} followers</span>
+                <span>{{ following_count }} following</span>
+            </div>
+            {% if badges %}
+                <div class="badge-row">
+                    {% for badge in badges %}
+                        <span class="badge-item">{{ badge }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% if session.username and session.username != username %}
+                <form action="{{ url_for('follow_user', username=username) }}" method="POST" style="margin-top:12px;">
+                    <button class="like-btn" type="submit" style="font-size:1em; padding:8px 24px;">
+                        {% if is_following %}
+                            Unfollow
+                        {% else %}
+                            Follow
+                        {% endif %}
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+        <h3 style="margin: 16px 0 8px;">Reviews by {{ username }}</h3>
+        {% if reviews %}
+            {% for review in reviews %}
+                <div class="card">
+                    <div style="display:flex; justify-content: space-between;">
+                        <div>
+                            <a href="{{ url_for('meal_detail', meal_id=review.meal.id) }}"><strong>{{ review.meal.name }}</strong></a>
+                            <span class="review-meta"> at {{ review.meal.hall }}</span>
+                        </div>
+                        <div class="rating">
+                            {% for i in range(review.rating) %}&#9733;{% endfor %}{% for i in range(5-review.rating) %}&#9734;{% endfor %}
+                        </div>
+                    </div>
+                    <p style="margin: 8px 0;">{{ review.comment or '' }}</p>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <form action="{{ url_for('like_review', review_id=review.id) }}" method="POST" style="display:inline;">
+                            <button class="like-btn" type="submit">
+                                &#128077; {{ review.likes|length }} Like
+                            </button>
+                        </form>
+                        <span class="review-meta">{{ review.created_at.strftime('%b %d, %Y at %I:%M %p') }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <p>{{ username }} hasn't reviewed anything yet. Time to hit the dining hall!</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
